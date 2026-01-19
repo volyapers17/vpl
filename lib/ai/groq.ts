@@ -7,7 +7,7 @@ export async function generateFeedbackWithGroq(
   imageCaption: string,
   mode: string,
   prompt: string,
-  timeoutMs: number = 15000
+  timeoutMs: number = 8000 // Optimized default timeout
 ): Promise<string> {
   if (!GROQ_API_KEY) {
     throw new Error('GROQ_API_KEY is not set');
@@ -61,7 +61,7 @@ export async function generateFeedbackWithGroq(
 
 export async function getImageCaptionWithBLIP(
   imageBase64: string,
-  timeoutMs: number = 15000
+  timeoutMs: number = 8000 // Optimized default timeout
 ): Promise<string> {
   // Convert base64 to Buffer
   const imageBuffer = Buffer.from(imageBase64, 'base64');
